@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+ <html>
+ <head>
+  <title>Form Validation</title>
+  <script>
+    function fun(event) {
+      event.preventDefault(); // Prevent form submission
+      alert("sumbit");
+      // You can add your validation logic here
+      // If validation passes, you could use form.submit()
+    }
+  </script>
+ </head>
+ <body>
+  <h2>Student Registration Form</h2>
+  <form onsubmit="fun(event)">
+    Name: <input type="text" name="Name" required><br><br>
+    Email: <input type="text" name="Email" required><br><br>
+    Phone: <input type="text" name="Phone" required><br><br>
+    Address: <input type="text" name="Address" required><br><br>
+    <input type="submit" value="Submit">
+  </form>
+ </body>
+ </html>

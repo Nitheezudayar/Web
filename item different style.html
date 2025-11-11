@@ -1,0 +1,129 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <title>Custom List Items with User Input</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f0f8ff;
+            margin: 0;
+        }
+        h2 {
+            color: #333;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        button {
+            margin: 10px 0;
+            padding: 8px 16px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .check-list,
+ï¸ ";
+        .inline-list,
+        .grid-list {
+            padding: 0;
+            margin: 10px 0;
+        }
+        .check-list {
+            list-style: none;
+        }
+        .check-list li::before {
+            content: "â
+            color: green;
+        }
+        .inline-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+        .inline-list li {
+            background-color: #d1ecf1;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .grid-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 0;
+            list-style: none;
+        }
+        .grid-list li {
+            background-color: #ffe0b2;
+            padding: 15px;
+            border-radius: 8px;
+            width: 120px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+    </style>
+ </head>
+ <body>
+    <div class="container">
+        <h2>Checkmark List</h2>
+        <button onclick="promptAndAddItem('check-list')">Add Item</button>
+        <ul class="check-list" id="check-list">
+            <li>Install Python</li>
+            <li>Set up environment</li>
+            <li>Start coding</li>
+        </ul>
+        <h2> Inline Navigation List</h2>
+        <button onclick="promptAndAddItem('inline-list')">Add Item</button>
+        <ul class="inline-list" id="inline-list">
+            <li>Home</li>
+            <li>About</li>
+            <li>Projects</li>
+            <li>Contact</li>
+        </ul>
+        <h2>Grid Style Skills List</h2>
+        <button onclick="promptAndAddItem('grid-list')">Add Item</button>
+        <ul class="grid-list" id="grid-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Python</li>
+            <li>Git</li>
+        </ul>
+    </div>
+    <script>
+        function promptAndAddItem(listId) {
+            const itemText = prompt("Enter the name for the new item:");
+            if (itemText && itemText.trim() !== "") {
+                const list = document.getElementById(listId);
+                const newItem = document.createElement("li");
+                newItem.textContent = itemText;
+                newItem.addEventListener("click", function () {
+                    alert("You clicked: " + this.textContent);
+                });
+                list.appendChild(newItem);
+            } else {
+                alert("Item name cannot be empty!");
+            }
+        }
+        document.querySelectorAll("li").forEach(item => {
+            item.addEventListener("click", function () {
+                alert("You clicked: " + this.textContent);
+            });
+        });
+    </script>
+ </body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Selectors Demonstration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+    }
+    .section {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      background-color: #fff;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .box {
+      margin: 10px;
+      padding: 20px;
+      border: 2px solid #ccc;
+    }
+    .highlight {
+      background-color: yellow;
+    }
+    .red-text {
+      color: red;
+    }
+    .bold {
+      font-weight: bold;
+    }
+    .italic {
+      font-style: italic;
+    }
+    .bordered {
+      border: 2px dashed black;
+    }
+    .first-child {
+      color: blue;
+    }
+    .last-child {
+      color: green;
+    }
+    .nth-child-odd {
+      background-color: lightgray;
+    }
+    .hover-effect:hover {
+      color: orange;
+    }
+    .pseudo-before::before {
+      content: "→ ";
+      color: purple;
+    }
+    .pseudo-after::after {
+      content: " ←";
+      color: purple;
+    }
+  </style>
+ </head>
+ <body>
+  <h1>CSS Selectors Demonstration</h1>
+  <div>
+    <button onclick="toggleSection(1)">Universal Selector (`*`)</button>
+    <button onclick="toggleSection(2)">Class Selector (`.class`)</button>
+    <button onclick="toggleSection(3)">ID Selector (`#id`)</button>
+    <button onclick="toggleSection(4)">Descendant Selector</button>
+    <button onclick="toggleSection(5)">Child Selector (`>`) </button>
+    <button onclick="toggleSection(6)">Adjacent Sibling (`+`)</button>
+    <button onclick="toggleSection(7)">General Sibling (`~`)</button>
+    <button onclick="toggleSection(8)">Pseudo-Class (`:hover`)</button>
+    <button onclick="toggleSection(9)">First Child Selector 
+(`:first-child`)</button>
+    <button onclick="toggleSection(10)">Nth-child Selector 
+(`:nth-child`)</button>
+    <button onclick="toggleSection(11)">Pseudo-Element (`::before`)</button>
+  </div>
+  <div id="section1" class="section">
+    <h2>Universal Selector (`*`)</h2>
+    <p class="box">All elements are affected by the universal selector.</p>
+    <p class="box">This text is also affected.</p>
+  </div>
+  <div id="section2" class="section">
+    <h2>Class Selector (`.class`)</h2>
+    <p class="box highlight">This paragraph has the class 'highlight'.</p>
+    <p class="box">This paragraph does not.</p>
+  </div>
+  <div id="section3" class="section">
+    <h2>ID Selector (`#id`)</h2>
+    <p class="box" id="unique-id">This paragraph has the ID 'unique-id'.</p>
+    <p class="box">This paragraph does not.</p>
+  </div>
+  <div id="section4" class="section">
+    <h2>Descendant Selector</h2>
+    <div class="box">
+      <div>
+        <p>This paragraph is inside a div, and it's styled by the descendant 
+selector.</p>
+      </div>
+    </div>
+  </div>
+  <div id="section5" class="section">
+    <h2>Child Selector (`>`) </h2>
+    <div class="box">
+      <div>
+        <p>This paragraph is a direct child of the div and will be styled.</p>
+        <p>This paragraph is a descendant but not a direct child and will not be 
+styled.</p>
+      </div>
+    </div>
+  </div>
+  <div id="section6" class="section">
+    <h2>Adjacent Sibling (`+`)</h2>
+    <p class="box">This is a regular paragraph.</p>
+    <p class="box red-text">This paragraph follows the previous one and is 
+affected by the adjacent sibling selector.</p>
+  </div>
+  <div id="section7" class="section">
+    <h2>General Sibling (`~`)</h2>
+    <p class="box">This is a regular paragraph.</p>
+    <p class="box">This is another sibling.</p>
+    <p class="box red-text">This is the sibling affected by the general sibling 
+selector.</p>
+  </div>
+  <div id="section8" class="section">
+    <h2>Pseudo-Class (`:hover`)</h2>
+    <p class="box hover-effect">Hover over this text to change its color.</p>
+  </div>
+  <div id="section9" class="section">
+    <h2>First Child Selector (`:first-child`)</h2>
+    <div class="box">
+      <p class="first-child">This is the first child and is affected by the 
+first-child selector.</p>
+      <p>This paragraph is not affected.</p>
+    </div>
+  </div>
+  <div id="section10" class="section">
+    <h2>Nth-child Selector (`:nth-child`) </h2>
+    <div class="box">
+      <p class="nth-child-odd">This is an odd child.</p>
+      <p>This is not affected.</p>
+      <p class="nth-child-odd">This is another odd child.</p>
+    </div>
+  </div>
+  <div id="section11" class="section">
+    <h2>Pseudo-Element (`::before`)</h2>
+    <p class="box pseudo-before">This text has a 'before' pseudo-element.</p>
+  </div>
+  <script>
+    function toggleSection(topicNumber) {
+      const section = document.getElementById(`section${topicNumber}`);
+      if (section.style.display === "none" || section.style.display === "") {
+        section.style.display = "block";
+      } else {
+        section.style.display = "none";
+      }
+    }
+  </script>
+ </body>
+ </html>

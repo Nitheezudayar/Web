@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Intra-Document Linking Example</title>
+ <style>
+ section { display: none; }
+ .navigation { margin-bottom: 20px; }
+ .navigation a {
+   margin: 0 10px;
+   text-decoration: none;
+   color: rgb(147, 184, 240);
+   font-weight: bold;
+ }
+ .navigation a:hover { color: rgb(219, 139, 19); }
+ </style>
+</head>
+<body>
+ <div class="navigation">
+   <a href="javascript:void(0)" onclick="showSection('section1')">Go to Section 1</a>
+   <a href="javascript:void(0)" onclick="showSection('section2')">Go to Section 2</a>
+   <a href="javascript:void(0)" onclick="showSection('section3')">Go to Section 3</a>
+ </div>
+ <h1>Welcome to Intra-Document Linking</h1>
+ <section id="section1">
+   <h2>Section 1: Introduction</h2>
+   <p>This is the first section of the webpage. It introduces the topic of intra-document linking.</p>
+ </section>
+ <section id="section2">
+   <h2>Section 2: Details</h2>
+   <p>This section provides more detailed information on how intra-document linking works.</p>
+ </section>
+ <section id="section3">
+   <h2>Section 3: Conclusion</h2>
+   <p>This section concludes the discussion and highlights the importance of effective document linking.</p>
+ </section>
+ <p style="text-align: center;"><a href="javascript:void(0)" id="backToTop" onclick="cleanAllSections()">Back to Top</a></p>
+
+ <script>
+ function showSection(sectionId) {
+   var sections = document.querySelectorAll('section');
+   sections.forEach(function(section) { section.style.display = 'none'; });
+   document.getElementById(sectionId).style.display = 'block';
+   document.getElementById('backToTop').textContent = 'Clean All Sections';
+ }
+ function cleanAllSections() {
+   var sections = document.querySelectorAll('section');
+   sections.forEach(function(section) { section.style.display = 'none'; });
+   document.getElementById('backToTop').textContent = 'Back to Top';
+   window.scrollTo(0, 0);
+ }
+ </script>
+</body>
+</html>

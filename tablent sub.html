@@ -1,0 +1,81 @@
+<!doctype html>
+ <html lang="en">
+ <head>
+ <meta charset="utf-8" />
+ <title>Registration Form</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ </head>
+ <body>
+ <h1>Registration Form</h1> <form id="signupForm" novalidate>
+ <label for="fullName">Full Name *</label><br />
+ <input id="fullName" name="fullName" type="text" required minlength="2" 
+maxlength="60"
+ aria-describedby="nameErr" placeholder="e.g., Priya Sharma" />
+ <div id="nameErr" role="alert"></div>
+ <br /><br />
+ <label for="email">Email *</label><br />
+ <input id="email" name="email" type="email" required aria-describedby="emailErr"
+ placeholder="name@example.com" />
+ <div id="emailErr" role="alert"></div>
+ <br /><br />
+ <label for="phone">Phone *</label><br />
+ <input id="phone" name="phone" type="tel" required inputmode="numeric"
+ aria-describedby="phoneErr" placeholder="e.g., 9876543210" />
+ <div id="phoneErr" role="alert"></div>
+ <br /><br />
+ <label for="dob">Date of Birth *</label><br />
+ <input id="dob" name="dob" type="date" required aria-describedby="dobErr" />
+ <div id="dobErr" role="alert"></div>
+ <br /><br />
+<fieldset>
+ <legend>Gender *</legend>
+ <label><input type="radio" name="gender" value="female" required /> 
+Female</label>
+ <label><input type="radio" name="gender" value="male" required /> Male</label>
+ <label><input type="radio" name="gender" value="other" required /> Other</label>
+ </fieldset>
+ <br />
+ <fieldset>
+ <legend>Address *</legend>
+ <label for="address">Street Address</label><br />
+ <textarea id="address" name="address" rows="3" maxlength="200" 
+required></textarea><br
+ />
+ </fieldset>
+ <br />
+ <button id="submitBtn" type="submit">Register</button>
+ <button id="resetBtn" type="reset">Reset</button>
+ </form> <script>
+ const form = document.getElementById('signupForm');
+ function setErr(id, msg) {
+ document.getElementById(id).textContent = msg;
+ }
+ function validateForm() {
+ let valid = true;
+ const name = form.fullName.value.trim();
+ if (name.length < 2) { setErr('nameErr', 'Enter valid full name'); valid = 
+false; }
+ else setErr('nameErr', '');
+ const email = form.email.value.trim();
+ if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setErr('emailErr', 'Enter valid 
+email'); valid =
+ false; }
+ else setErr('emailErr', '');
+ const phone = form.phone.value.trim();
+ if (!/^\d{10}$/.test(phone)) { setErr('phoneErr', 'Enter valid 10-digit phone'); 
+valid = false; }
+ else setErr('phoneErr', '');
+ if (!form.dob.value) { setErr('dobErr', 'Select DOB'); valid = false; }
+ else setErr('dobErr', '');
+ return valid;
+ }
+ form.addEventListener('submit', (e) => {
+ e.preventDefault();
+ if (!validateForm()) return;
+ alert('Form submitted successfully!');
+ });
+ form.addEventListener('reset', () => {
+ ['nameErr','emailErr','phoneErr','dobErr'].forEach(id => setErr(id, ''));
+ });
+ </script></body>
+ </html>
